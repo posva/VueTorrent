@@ -27,7 +27,7 @@ const rssStore = useRssStore()
 const currentFeed = computed({
   get: () => route.params.feedId,
   set(feedId) {
-    void router.replace({ name: 'rssArticles', params: { tab: 'feeds', feedId } }).then(() => emit('update', feedId))
+    void router.replace({ name: 'rssArticles', params: { tab: 'feeds', feedId } }).then(() => emit('update', feedId ?? undefined))
   },
 })
 const filteredFeedIds = useArrayUnique(() => rssStore.filteredArticles.flatMap(art => art.feedIds).flat())
@@ -41,7 +41,7 @@ function getUnreadCount(feed?: RssFeed) {
 }
 
 function toggleFeedSelected(feed: RssFeed) {
-  currentFeed.value = currentFeed.value !== feed.uid ? feed.uid : undefined
+  currentFeed.value = currentFeed.value !== feed.uid ? feed.uid : null
 }
 
 async function readFeed(feed: RssFeed) {
@@ -71,7 +71,7 @@ function getFeedState(feed: RssFeed) {
 
 <template>
   <v-list :height="height">
-    <v-list-item :active="!currentFeed" color="accent" variant="text" @click="currentFeed = undefined">
+    <v-list-item :active="!currentFeed" color="accent" variant="text" @click="currentFeed = null">
       <div class="d-flex align-center">
         <FeedIcon :state="allState" />
         <v-list-item-title>{{ getFeedTitle() }}</v-list-item-title>

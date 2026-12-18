@@ -24,7 +24,7 @@ const rssDescription = reactive({
   content: '',
 })
 
-const currentTab = computed(() => (route.params.tab === 'rules' ? 'rules' : 'feeds'))
+const currentTab = computed(() => route.params.tab ?? 'feeds')
 const feedsView = computed(() => currentTab.value === 'feeds')
 const height = computed(() => {
   // the app bar (toolbar + safe area)
@@ -83,8 +83,8 @@ onUnmounted(() => {
   <div class="pa-3">
     <div class="d-flex align-center">
       <v-tabs :model-value="currentTab" color="accent" grow show-arrows>
-        <v-tab value="feeds" :text="$t('rssArticles.feeds.title')" prepend-icon="mdi-rss" replace :to="{ name: 'rssArticles', params: { tab: 'feeds' } }" />
-        <v-tab value="rules" :text="$t('rssArticles.rules.title')" prepend-icon="mdi-auto-download" replace :to="{ name: 'rssArticles', params: { tab: 'rules' } }" />
+        <v-tab value="feeds" :text="$t('rssArticles.feeds.title')" prepend-icon="mdi-rss" replace :to="{ name: 'rssArticles', params: { tab: 'feeds', feedId: null } }" />
+        <v-tab value="rules" :text="$t('rssArticles.rules.title')" prepend-icon="mdi-auto-download" replace :to="{ name: 'rssArticles', params: { tab: 'rules', feedId: null } }" />
       </v-tabs>
       <v-btn icon="mdi-close" variant="plain" @click="goHome()" />
     </div>

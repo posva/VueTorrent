@@ -5,6 +5,7 @@ import { computed, reactive, ref } from 'vue'
 import { toast } from 'vue3-toastify'
 import { useAppStore } from './app'
 import { useI18nUtils, useSearchQuery, useTimer } from '@/composables'
+import type { RssTab } from '@/constants/vuetorrent/RouteTabs'
 import { comparators, SEED_MODE_WEBAPI_VERSION, writeSeedMode } from '@/helpers'
 import qbit from '@/services/qbit'
 import type { FeedRule, FeedArticle, Feed } from '@/types/qbit/models'
@@ -20,7 +21,7 @@ export const useRssStore = defineStore(
     const isRulesLoaded = ref(false)
     const feeds = ref<RssFeed[]>([])
     const rules = ref<FeedRule[]>([])
-    const lastView = ref('feeds')
+    const lastView = ref<RssTab>('feeds')
 
     const _articleMap = reactive(new Map<string, RssArticle>())
     const _feednamesByArticle = reactive(new Map<string, string[]>())

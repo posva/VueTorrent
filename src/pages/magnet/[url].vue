@@ -14,7 +14,7 @@ const addTorrentStore = useAddTorrentStore()
 const dialogStore = useDialogStore()
 
 onBeforeMount(async () => {
-  const magnetLink = decodeURIComponent(route.params.url as string)
+  const magnetLink = decodeURIComponent(route.params.url)
   if (magnetLink.startsWith('magnet:')) {
     addTorrentStore.pushTorrentToQueue(magnetLink)
     dialogStore.initAndOpenAddTorrentDialog()

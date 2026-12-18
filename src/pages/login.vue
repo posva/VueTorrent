@@ -13,6 +13,9 @@ definePage({
   meta: {
     public: true, // Allow access even if not logged in
   },
+  params: {
+    query: { redirect: {}, username: {}, password: {} },
+  },
 })
 
 const { t } = useI18nUtils()
@@ -40,7 +43,7 @@ async function login() {
 }
 
 function redirectOnSuccess() {
-  const redirect = route.query.redirect?.[0]
+  const redirect = route.params.redirect
   if (redirect) {
     void router.push(redirect)
   } else {
@@ -49,8 +52,7 @@ function redirectOnSuccess() {
 }
 
 onMounted(async () => {
-  const username = route.query.username?.[0]
-  const password = route.query.password?.[0]
+  const { username, password } = route.params
   if (username && password) {
     await appStore.login(username, password)
   }

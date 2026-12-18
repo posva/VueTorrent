@@ -58,7 +58,7 @@ function openSearchEngine() {
 }
 
 function openRssArticles() {
-  void router.push({ name: 'rssArticles', params: { tab: rssStore.lastView } })
+  void router.push({ name: 'rssArticles', params: { tab: rssStore.lastView, feedId: null } })
 }
 
 function openTorrentCreator() {

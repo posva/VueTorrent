@@ -2,6 +2,7 @@ import { createPinia, defineStore, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 import { ref } from 'vue'
 import type { RouteLocationRaw } from 'vue-router'
+import { TorrentDetailTab } from '@/constants/vuetorrent/TorrentDetailTab'
 
 vi.unmock('vue-router')
 
@@ -14,13 +15,13 @@ const { default: router } = await import('./router')
 
 const pages = {
   dashboard: () => import('@/pages/index.vue'),
-  settings: () => import('@/pages/settings/[[tab]]/[[subtab]].vue'),
-  rss: () => import('@/pages/rss/[[tab]]/[[feedId]].vue'),
+  settings: () => import('@/pages/settings/[[tab=settingsTab]]/[[subtab=settingsSubtab]].vue'),
+  rss: () => import('@/pages/rss/[[tab=rssTab]]/[[feedId]].vue'),
   logs: () => import('@/pages/logs.vue'),
   search: () => import('@/pages/search.vue'),
   torrentCreator: () => import('@/pages/torrentCreator.vue'),
   cookies: () => import('@/pages/cookies.vue'),
-  torrentDetail: () => import('@/pages/torrent/[hash]/[[tab]].vue'),
+  torrentDetail: () => import('@/pages/torrent/[hash]/[[tab=torrentTab]].vue'),
   magnet: () => import('@/pages/magnet/[url].vue'),
   login: () => import('@/pages/login.vue'),
 }
@@ -68,17 +69,17 @@ describe('plugins/router', () => {
   test.each<[RouteLocationRaw, string]>([
     [{ name: 'dashboard' }, '#/'],
     [{ name: 'settings' }, '#/settings'],
-    [{ name: 'settings', params: { tab: 'enhancedEdition' } }, '#/settings/enhancedEdition'],
+    [{ name: 'settings', params: { tab: 'enhancedEdition', subtab: null } }, '#/settings/enhancedEdition'],
     [{ name: 'settings', params: { tab: 'vuetorrent', subtab: 'general' } }, '#/settings/vuetorrent/general'],
-    [{ name: 'rssArticles', params: { tab: 'feeds' } }, '#/rss/feeds'],
+    [{ name: 'rssArticles', params: { tab: 'feeds', feedId: null } }, '#/rss/feeds'],
     [{ name: 'rssArticles', params: { tab: 'feeds', feedId: 'my-feed' } }, '#/rss/feeds/my-feed'],
     [{ name: 'logs' }, '#/logs'],
     [{ name: 'searchEngine' }, '#/search'],
     [{ name: 'torrentCreator' }, '#/torrentCreator'],
     [{ name: 'cookiesManager' }, '#/cookies'],
-    [{ name: 'torrentDetail', params: { hash: 'abc123' } }, '#/torrent/abc123'],
-    [{ name: 'torrentDetail', params: { hash: 'abc123', tab: 'files' } }, '#/torrent/abc123/files'],
-    [{ name: 'login', query: { redirect: '/logs' } }, '#/login?redirect=/logs'],
+    [{ name: 'torrentDetail', params: { hash: 'abc123', tab: null } }, '#/torrent/abc123'],
+    [{ name: 'torrentDetail', params: { hash: 'abc123', tab: TorrentDetailTab.CONTENT } }, '#/torrent/abc123/content'],
+    [{ name: 'login', params: { redirect: '/logs' } }, '#/login?redirect=/logs'],
   ])('link %o has href %s', (location, href) => {
     expect(router.resolve(location).href).toBe(href)
   })
@@ -87,6 +88,24 @@ describe('plugins/router', () => {
     appStore.isAuthenticated = false
     expect(await pageAt('/logs')).toBe((await pages.login()).default)
     expect(router.currentRoute.value.path).toBe('/login')
+  })
+
+  test.each([
+    ['/torrent/abc123/files', 'torrentDetail'],
+    ['/settings/unknown/general', 'settings'],
+    ['/rss/unknown', 'rss'],
+  ] as const)('%s with an unknown tab shows the %s page without a tab', async (url, page) => {
+    expect(await pageAt(url)).toBe((await pages[page]()).default)
+    expect(router.currentRoute.value.params).toMatchObject({ tab: null })
+  })
+
+  test('reads the login redirect from the query', async () => {
+    await router.push('/login?redirect=/logs')
+    expect(router.currentRoute.value.params).toMatchObject({ redirect: '/logs' })
+  })
+
+  test('a URL with a trailing slash shows the same page', async () => {
+    expect(await pageAt('/settings/')).toBe((await pages.settings()).default)
   })
 
   test('lets a visitor who is not logged in open the login page', async () => {

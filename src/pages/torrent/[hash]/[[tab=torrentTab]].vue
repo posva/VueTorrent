@@ -11,6 +11,7 @@ import TagsAndCategories from '@/components/TorrentDetail/TagsAndCategories.vue'
 import Trackers from '@/components/TorrentDetail/Trackers.vue'
 import { useI18nUtils } from '@/composables'
 import { TorrentDetailTab } from '@/constants/vuetorrent'
+import type { TorrentDetailRouteTab } from '@/constants/vuetorrent/RouteTabs'
 import { useContentStore, useDialogStore, useGlobalStore, useTorrentDetailStore, useTorrentStore, useVueTorrentStore } from '@/stores'
 
 definePage({ name: 'torrentDetail' })
@@ -26,7 +27,7 @@ const torrentDetailStore = useTorrentDetailStore()
 const { tab } = storeToRefs(torrentDetailStore)
 const { keepDefaultTransitions, defaultTorrentDetailTab } = storeToRefs(useVueTorrentStore())
 
-const tabs = [
+const tabs: { text: string; value: TorrentDetailRouteTab }[] = [
   { text: t('torrentDetail.tabs.overview'), value: TorrentDetailTab.OVERVIEW },
   { text: t('torrentDetail.tabs.info'), value: TorrentDetailTab.INFO },
   { text: t('torrentDetail.tabs.trackers'), value: TorrentDetailTab.TRACKERS },
@@ -44,7 +45,7 @@ const isFirstTorrent = computed(() => torrentIndex.value === 0)
 const isLastTorrent = computed(() => torrentIndex.value === torrentStore.processedTorrents.length - 1)
 
 function goToTorrentIndex(index: number) {
-  void router.push({ name: 'torrentDetail', params: { hash: torrentStore.processedTorrents[index].hash } }).then(res => !res && globalStore.forceReload())
+  void router.push({ name: 'torrentDetail', params: { hash: torrentStore.processedTorrents[index].hash, tab: null } }).then(res => !res && globalStore.forceReload())
 }
 
 function goToFirstTorrent() {

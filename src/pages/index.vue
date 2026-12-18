@@ -89,7 +89,7 @@ function toggleSelectAll() {
 
 function goToInfo(torrent: TorrentType) {
   if (!isSelectionMultiple.value) {
-    void router.push({ name: 'torrentDetail', params: { hash: torrent.hash } })
+    void router.push({ name: 'torrentDetail', params: { hash: torrent.hash, tab: null } })
   }
 }
 

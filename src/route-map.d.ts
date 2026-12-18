@@ -18,9 +18,20 @@ import type {
   _ExtractParamParserType,
 } from 'vue-router/experimental'
 
+// Custom route params parsers
+type Param_rssTab = _ExtractParamParserType<typeof import('./params/rssTab.ts').parser>
+type Param_settingsSubtab = _ExtractParamParserType<typeof import('./params/settingsSubtab.ts').parser>
+type Param_settingsTab = _ExtractParamParserType<typeof import('./params/settingsTab.ts').parser>
+type Param_torrentTab = _ExtractParamParserType<typeof import('./params/torrentTab.ts').parser>
+
 declare module 'vue-router' {
   interface TypesConfig {
-    _ParamParsers: {}
+    _ParamParsers: {
+      'rssTab': { type: Param_rssTab }
+      'settingsSubtab': { type: Param_settingsSubtab }
+      'settingsTab': { type: Param_settingsTab }
+      'torrentTab': { type: Param_torrentTab }
+    }
     RouteNamedMap: import('vue-router/auto-routes').RouteNamedMap
     _RouteFileInfoMap: import('vue-router/auto-routes')._RouteFileInfoMap
   }
@@ -41,8 +52,8 @@ declare module 'vue-router/auto-routes' {
     '/[any]+': RouteRecordInfo<
       '/[any]+',
       '/:any+',
-      { any: ParamValueOneOrMore<true> },
-      { any: ParamValueOneOrMore<false> },
+      { 'any': string[] },
+      { 'any': string[] },
       | never
     >,
     'cookiesManager': RouteRecordInfo<
@@ -55,8 +66,8 @@ declare module 'vue-router/auto-routes' {
     'login': RouteRecordInfo<
       'login',
       '/login',
-      Record<never, never>,
-      Record<never, never>,
+      { 'password'?: string | undefined, 'redirect'?: string | undefined, 'username'?: string | undefined },
+      { 'password': string | undefined, 'redirect': string | undefined, 'username': string | undefined },
       | never
     >,
     'logs': RouteRecordInfo<
@@ -69,15 +80,15 @@ declare module 'vue-router/auto-routes' {
     'magnetHandler': RouteRecordInfo<
       'magnetHandler',
       '/magnet/:url',
-      { url: ParamValue<true> },
-      { url: ParamValue<false> },
+      { 'url': string },
+      { 'url': string },
       | never
     >,
     'rssArticles': RouteRecordInfo<
       'rssArticles',
       '/rss/:tab?/:feedId?',
-      { feedId?: ParamValueZeroOrOne<true>, tab?: ParamValueZeroOrOne<true> },
-      { feedId?: ParamValueZeroOrOne<false>, tab?: ParamValueZeroOrOne<false> },
+      { 'feedId': string | null, 'tab': Exclude<Param_rssTab, unknown[] | null> | null },
+      { 'feedId': string | null, 'tab': Exclude<Param_rssTab, unknown[] | null> | null },
       | never
     >,
     'searchEngine': RouteRecordInfo<
@@ -90,15 +101,15 @@ declare module 'vue-router/auto-routes' {
     'settings': RouteRecordInfo<
       'settings',
       '/settings/:tab?/:subtab?',
-      { subtab?: ParamValueZeroOrOne<true>, tab?: ParamValueZeroOrOne<true> },
-      { subtab?: ParamValueZeroOrOne<false>, tab?: ParamValueZeroOrOne<false> },
+      { 'subtab': Exclude<Param_settingsSubtab, unknown[] | null> | null, 'tab': Exclude<Param_settingsTab, unknown[] | null> | null },
+      { 'subtab': Exclude<Param_settingsSubtab, unknown[] | null> | null, 'tab': Exclude<Param_settingsTab, unknown[] | null> | null },
       | never
     >,
     'torrentDetail': RouteRecordInfo<
       'torrentDetail',
       '/torrent/:hash/:tab?',
-      { hash: ParamValue<true>, tab?: ParamValueZeroOrOne<true> },
-      { hash: ParamValue<false>, tab?: ParamValueZeroOrOne<false> },
+      { 'hash': string, 'tab': Exclude<Param_torrentTab, unknown[] | null> | null },
+      { 'hash': string, 'tab': Exclude<Param_torrentTab, unknown[] | null> | null },
       | never
     >,
     'torrentCreator': RouteRecordInfo<
@@ -169,7 +180,7 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | 'url'
     }
-    'src/pages/rss/[[tab]]/[[feedId]].vue': {
+    'src/pages/rss/[[tab=rssTab]]/[[feedId]].vue': {
       routes:
         | 'rssArticles'
       views:
@@ -185,7 +196,7 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
-    'src/pages/settings/[[tab]]/[[subtab]].vue': {
+    'src/pages/settings/[[tab=settingsTab]]/[[subtab=settingsSubtab]].vue': {
       routes:
         | 'settings'
       views:
@@ -193,7 +204,7 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | 'subtab'
     }
-    'src/pages/torrent/[hash]/[[tab]].vue': {
+    'src/pages/torrent/[hash]/[[tab=torrentTab]].vue': {
       routes:
         | 'torrentDetail'
       views:

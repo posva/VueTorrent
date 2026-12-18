@@ -18,7 +18,7 @@ router.beforeResolve(to => {
   const isPublic = to.meta.public === true
 
   if (!isPublic && !isAuthenticated.value) {
-    return { name: 'login', query: { redirect: [location.hash.slice(1)] } }
+    return { name: 'login', params: { redirect: location.hash.slice(1) } }
   }
 })
 

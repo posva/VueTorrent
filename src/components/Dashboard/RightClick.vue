@@ -449,7 +449,7 @@ const menuData = computed<RightClickMenuEntryType[]>(() => [
     text: t('dashboard.right_click.info'),
     icon: 'mdi-information',
     hidden: isMultiple.value,
-    action: (): void => void router.push({ name: 'torrentDetail', params: { hash: hash.value } }),
+    action: (): void => void router.push({ name: 'torrentDetail', params: { hash: hash.value, tab: null } }),
   },
 ])
 </script>

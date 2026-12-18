@@ -19,6 +19,7 @@ import VTorrentCardList from '@/components/Settings/VueTorrent/TorrentCard/List.
 import VTorrentCardTable from '@/components/Settings/VueTorrent/TorrentCard/Table.vue'
 import WebUI from '@/components/Settings/WebUI.vue'
 import { useI18nUtils } from '@/composables'
+import type { SettingsTab, SettingsVueTorrentTab } from '@/constants/vuetorrent/RouteTabs'
 import { useDialogStore, usePreferenceStore, useVueTorrentStore } from '@/stores'
 
 definePage({ name: 'settings' })
@@ -36,7 +37,7 @@ const connectionRef = ref<InstanceType<typeof Connection>>()
 const webUIRef = ref<InstanceType<typeof WebUI>>()
 const advancedRef = ref<InstanceType<typeof Advanced>>()
 
-const tabs = [
+const tabs: { text: string; value: SettingsTab }[] = [
   { text: t('settings.tabs.vuetorrent.title'), value: 'vuetorrent' },
   { text: t('settings.tabs.behavior'), value: 'behavior' },
   { text: t('settings.tabs.downloads'), value: 'downloads' },
@@ -49,7 +50,7 @@ const tabs = [
   { text: t('settings.tabs.advanced'), value: 'advanced' },
 ]
 
-const tabsV = [
+const tabsV: { text: string; value: SettingsVueTorrentTab }[] = [
   { text: t('settings.tabs.vuetorrent.general'), value: 'general' },
   { text: t('settings.tabs.vuetorrent.torrent_card.list'), value: 'torrentCardList' },
   { text: t('settings.tabs.vuetorrent.torrent_card.grid'), value: 'torrentCardGrid' },
@@ -57,8 +58,8 @@ const tabsV = [
   { text: t('settings.tabs.vuetorrent.sidebar'), value: 'sidebar' },
 ]
 
-const tab = ref('vuetorrent')
-const innerTabV = ref('general')
+const tab = ref<SettingsTab>('vuetorrent')
+const innerTabV = ref<SettingsVueTorrentTab>('general')
 
 const isEnhancedEdition = computed(() => preferenceStore.preferences && Object.keys(preferenceStore.preferences).includes('public_trackers'))
 
@@ -144,8 +145,8 @@ onBeforeUnmount(() => {
           value="enhancedEdition"
           :text="t('settings.tabs.addons.enhanced_edition')"
           replace
-          :to="{ name: 'settings', params: { tab: 'enhancedEdition' } }" />
-        <v-tab v-for="{ text, value } in tabs" :key="value" :value="value" :text="text" replace :to="{ name: 'settings', params: { tab: value } }" />
+          :to="{ name: 'settings', params: { tab: 'enhancedEdition', subtab: null } }" />
+        <v-tab v-for="{ text, value } in tabs" :key="value" :value="value" :text="text" replace :to="{ name: 'settings', params: { tab: value, subtab: null } }" />
       </v-tabs>
     </v-row>
 

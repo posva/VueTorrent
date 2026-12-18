@@ -51,6 +51,9 @@ export default defineConfig(({ mode, command }) => {
         dts: 'src/route-map.d.ts',
         caseSensitive: false,
         trailingSlash: 'ignore',
+        experimental: {
+          paramParsers: true,
+        },
       }),
       vue(),
       vuetify(),
