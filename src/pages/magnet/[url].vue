@@ -3,6 +3,11 @@ import { onBeforeMount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAddTorrentStore, useDialogStore } from '@/stores'
 
+definePage({
+  name: 'magnetHandler',
+  alias: '/download=:url',
+})
+
 const route = useRoute()
 const router = useRouter()
 const addTorrentStore = useAddTorrentStore()

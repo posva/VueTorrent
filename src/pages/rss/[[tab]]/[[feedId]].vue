@@ -9,6 +9,8 @@ import { useSafeArea } from '@/composables'
 import { useDialogStore, useRssStore } from '@/stores'
 import { RssArticle } from '@/types/vuetorrent'
 
+definePage({ name: 'rssArticles' })
+
 const { height: deviceHeight, mobile } = useDisplay({ mobileBreakpoint: 'md' })
 const { appBarHeight } = useSafeArea()
 const route = useRoute()

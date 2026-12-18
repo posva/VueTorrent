@@ -195,7 +195,7 @@ export const useVueTorrentStore = defineStore(
     watch(theme, updateTheme)
 
     async function redirectToLogin() {
-      await router.push({ name: 'login', query: { redirect: router.currentRoute.value.path } })
+      await router.push({ name: 'login', query: { redirect: [router.currentRoute.value.path] } })
     }
 
     function updateBusyProperties(values: TorrentProperty[]) {

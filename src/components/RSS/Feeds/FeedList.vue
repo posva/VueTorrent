@@ -20,12 +20,12 @@ const emit = defineEmits<{
   refreshFeed: [feed: RssFeed]
 }>()
 
-const route = useRoute()
+const route = useRoute('rssArticles')
 const router = useRouter()
 const rssStore = useRssStore()
 
 const currentFeed = computed({
-  get: () => route.params.feedId as string | undefined,
+  get: () => route.params.feedId,
   set(feedId) {
     void router.replace({ name: 'rssArticles', params: { tab: 'feeds', feedId } }).then(() => emit('update', feedId))
   },

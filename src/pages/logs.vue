@@ -10,6 +10,8 @@ import { LogType } from '@/constants/qbit'
 import { useLogStore, useVueTorrentStore } from '@/stores'
 import { Log } from '@/types/qbit/models'
 
+definePage({ name: 'logs' })
+
 const router = useRouter()
 const { t } = useI18nUtils()
 const { current: currentTheme } = useTheme()

@@ -14,11 +14,11 @@ defineEmits<{
   articleClicked: [article: RssArticle]
 }>()
 
-const route = useRoute()
+const route = useRoute('rssArticles')
 const addTorrentStore = useAddTorrentStore()
 const rssStore = useRssStore()
 
-const selectedFeed = computed(() => route.params.feedId as string | undefined)
+const selectedFeed = computed(() => route.params.feedId)
 
 const articles = computed(() =>
   rssStore.filteredArticles.filter(article => !selectedFeed.value || article.feedIds.includes(selectedFeed.value)).sort((a, b) => Number(b.parsedDate) - Number(a.parsedDate))

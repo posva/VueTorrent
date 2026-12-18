@@ -12,6 +12,8 @@ import { comparators, formatTimeSec } from '@/helpers'
 import { useAddTorrentStore, useAppStore, useDialogStore, useSearchEngineStore, useVueTorrentStore } from '@/stores'
 import { DEFAULT_SEEDS_MAX, DEFAULT_SEEDS_MIN, defaultSizeMax, SearchData, SearchResult } from '@/types/vuetorrent'
 
+definePage({ name: 'searchEngine' })
+
 const { mobile } = useDisplay()
 const { t } = useI18nUtils()
 const { formatData } = useNumberFormatter()

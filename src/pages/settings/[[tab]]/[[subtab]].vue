@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
 import { computed, onBeforeUnmount, onMounted, ref, watchEffect } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { toast } from 'vue3-toastify'
 import EnhancedEdition from '@/components/Settings/addons/EnhancedEdition.vue'
 import Advanced from '@/components/Settings/Advanced.vue'
@@ -21,6 +21,9 @@ import WebUI from '@/components/Settings/WebUI.vue'
 import { useI18nUtils } from '@/composables'
 import { useDialogStore, usePreferenceStore, useVueTorrentStore } from '@/stores'
 
+definePage({ name: 'settings' })
+
+const route = useRoute()
 const router = useRouter()
 const { t } = useI18nUtils()
 const dialogStore = useDialogStore()
@@ -97,8 +100,8 @@ function handleKeyboardShortcut(e: KeyboardEvent) {
 }
 
 function updateTabHandle() {
-  const tabRouteParam = router.currentRoute.value.params.tab as string
-  const subtabRouteParam = router.currentRoute.value.params.subtab as string
+  const tabRouteParam = route.params.tab
+  const subtabRouteParam = route.params.subtab
   if (tabRouteParam) {
     if (tabRouteParam === 'vuetorrent' && subtabRouteParam) {
       innerTabV.value = subtabRouteParam

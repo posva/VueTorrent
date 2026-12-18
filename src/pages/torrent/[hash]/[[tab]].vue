@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
 import { computed, onBeforeUnmount, onMounted, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import RightClickMenu from '@/components/Core/RightClickMenu'
 import Content from '@/components/TorrentDetail/Content'
 import Info from '@/components/TorrentDetail/Info/Info.vue'
@@ -13,6 +13,9 @@ import { useI18nUtils } from '@/composables'
 import { TorrentDetailTab } from '@/constants/vuetorrent'
 import { useContentStore, useDialogStore, useGlobalStore, useTorrentDetailStore, useTorrentStore, useVueTorrentStore } from '@/stores'
 
+definePage({ name: 'torrentDetail' })
+
+const route = useRoute()
 const router = useRouter()
 const { t } = useI18nUtils()
 const contentStore = useContentStore()
@@ -32,7 +35,7 @@ const tabs = [
   { text: t('torrentDetail.tabs.tagsAndCategories'), value: TorrentDetailTab.TAGS_AND_CATEGORIES },
 ]
 
-const hash = computed(() => router.currentRoute.value.params.hash as string)
+const hash = computed(() => route.params.hash)
 const torrent = computed(() => torrentStore.getTorrentByHash(hash.value))
 const torrentIndex = computed(() => torrentStore.getTorrentIndexByHash(hash.value))
 const isTorrentNotInFilter = computed(() => torrentIndex.value === -1)
@@ -75,7 +78,7 @@ function handleKeyboardShortcut(e: KeyboardEvent) {
 }
 
 function updateTabHandle() {
-  const tabRouteParam = router.currentRoute.value.params.tab as string
+  const tabRouteParam = route.params.tab
   if (tabRouteParam) {
     tab.value = tabRouteParam
   } else if (defaultTorrentDetailTab.value !== TorrentDetailTab.LAST_OPENED) {

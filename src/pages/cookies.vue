@@ -8,6 +8,8 @@ import { formatTimeSec } from '@/helpers'
 import { useCookieStore, useDialogStore, useVueTorrentStore } from '@/stores'
 import { Cookie } from '@/types/vuetorrent'
 
+definePage({ name: 'cookiesManager' })
+
 const { height: deviceHeight } = useDisplay()
 const { appBarHeight } = useSafeArea()
 const router = useRouter()

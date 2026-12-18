@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig, loadEnv } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import VueRouter from 'vue-router/vite'
 import vuetify from 'vite-plugin-vuetify'
 import ViteFonts from 'unplugin-fonts/vite'
 
@@ -46,6 +47,11 @@ export default defineConfig(({ mode, command }) => {
       'process.env': {},
     },
     plugins: [
+      VueRouter({
+        dts: 'src/route-map.d.ts',
+        caseSensitive: false,
+        trailingSlash: 'ignore',
+      }),
       vue(),
       vuetify(),
       ViteFonts({

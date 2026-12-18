@@ -24,14 +24,9 @@ const { isOverDropZone: isOverQueueZone } = useDropZone(queueZoneRef, { onDrop: 
 const { isOverDropZone: isOverDownloadZone } = useDropZone(downloadZoneRef, { onDrop: (files, event) => void onDownloadDrop(files, event) })
 
 function canShowDragOverlay() {
-  const routeName = route.name as string
-  const tabParam = route.params.tab as string
-  const subtabParam = route.params.subtab as string
-  return (
-    appStore.isAuthenticated &&
-    routeName !== 'login' &&
-    !(routeName === 'settings' && tabParam === 'vuetorrent' && (subtabParam.startsWith('torrentCard') || subtabParam === 'sidebar'))
-  )
+  const isTorrentCardOrSidebarSettings =
+    route.name === 'settings' && route.params.tab === 'vuetorrent' && (route.params.subtab?.startsWith('torrentCard') || route.params.subtab === 'sidebar')
+  return appStore.isAuthenticated && route.name !== 'login' && !isTorrentCardOrSidebarSettings
 }
 
 function onDragUpdate(event: DragEvent) {

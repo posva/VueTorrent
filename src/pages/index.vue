@@ -15,6 +15,8 @@ import { doesCommand, getTouchPoint } from '@/helpers'
 import { useDashboardStore, useDialogStore, useTorrentStore, useVueTorrentStore } from '@/stores'
 import { RightClickProperties, Torrent as TorrentType } from '@/types/vuetorrent'
 
+definePage({ name: 'dashboard' })
+
 const { height: deviceHeight, mdAndDown } = useDisplay()
 const { appBarHeight } = useSafeArea()
 const { t } = useI18nUtils()

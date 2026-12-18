@@ -11,6 +11,8 @@ import dayjs from '@/plugins/dayjs'
 import { useAppStore, useDialogStore, useTorrentCreatorStore, useVueTorrentStore } from '@/stores'
 import { TorrentCreatorTask } from '@/types/qbit/models'
 
+definePage({ name: 'torrentCreator' })
+
 const { height: deviceHeight } = useDisplay()
 const { appBarHeight } = useSafeArea()
 const { t } = useI18nUtils()

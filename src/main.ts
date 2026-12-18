@@ -1,4 +1,5 @@
 import { createApp } from 'vue'
+import { RouterLink, RouterView } from 'vue-router/experimental'
 import 'unfonts.css' // eslint-disable-line import-x/no-unresolved -- Import generated at build-time by unplugin-fonts Vite plugin
 import './styles/styles.scss'
 import Vue3Toastify from 'vue3-toastify'
@@ -11,6 +12,8 @@ import toastifyOptions from './plugins/toastify'
 import vuetify from './plugins/vuetify'
 
 const app = createApp(App)
+
+app.component('RouterLink', RouterLink).component('RouterView', RouterView)
 
 // Vue's performance marks are only useful in the devtools timeline
 app.config.performance = import.meta.env.DEV

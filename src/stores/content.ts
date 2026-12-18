@@ -13,12 +13,12 @@ import { isNodeFile, RightClickMenuEntryType, RightClickProperties, TreeFolder, 
 
 export const useContentStore = defineStore('content', () => {
   const { t } = useI18nUtils()
-  const route = useRoute()
+  const route = useRoute('torrentDetail')
   const appStore = useAppStore()
   const dialogStore = useDialogStore()
   const { fileContentInterval, expandContent } = storeToRefs(useVueTorrentStore())
 
-  const hash = computed(() => route.params.hash as string)
+  const hash = computed(() => route.params.hash)
 
   const rightClickProperties = reactive<RightClickProperties>({
     target: '',

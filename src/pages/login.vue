@@ -8,6 +8,13 @@ import { useI18nUtils } from '@/composables'
 import { useAppStore } from '@/stores'
 import { LoginPayload } from '@/types/qbit/payloads'
 
+definePage({
+  name: 'login',
+  meta: {
+    public: true, // Allow access even if not logged in
+  },
+})
+
 const { t } = useI18nUtils()
 const router = useRouter()
 const route = useRoute()
@@ -33,16 +40,19 @@ async function login() {
 }
 
 function redirectOnSuccess() {
-  if (route.query.redirect) {
-    void router.push(route.query.redirect as string)
+  const redirect = route.query.redirect?.[0]
+  if (redirect) {
+    void router.push(redirect)
   } else {
     void router.push({ name: 'dashboard' })
   }
 }
 
 onMounted(async () => {
-  if (route.query.username && route.query.password) {
-    await appStore.login(route.query.username as string, route.query.password as string)
+  const username = route.query.username?.[0]
+  const password = route.query.password?.[0]
+  if (username && password) {
+    await appStore.login(username, password)
   }
 })
 

@@ -14,8 +14,7 @@ const dialogStore = useDialogStore()
 const rssStore = useRssStore()
 const torrentStore = useTorrentStore()
 
-const isOnTorrentDetail = computed(() => route.name === 'torrentDetail')
-const hashes = computed(() => (isOnTorrentDetail.value ? [route.params.hash as string] : dashboardStore.selectedTorrents))
+const hashes = computed(() => (route.name === 'torrentDetail' ? [route.params.hash] : dashboardStore.selectedTorrents))
 
 async function resumeTorrents() {
   if (!hashes.value.length) {
